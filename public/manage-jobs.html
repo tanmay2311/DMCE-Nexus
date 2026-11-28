@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Share career opportunities with talented students in the DMCE community.">
+    <title>Manage Opportunities | DMCE Nexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous" defer></script>
+    <script src="/js/navigation.js" defer></script>
+    <script src="/js/manage-jobs.js" defer></script>
+  </head>
+  <body data-role="alumni">
+    <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+      <div class="container dashboard-shell">
+        <a class="navbar-brand brand-lockup" href="/"><span class="brand-mark"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span><span>DMCE <strong>Nexus</strong><small>Where Connections Create Careers.</small></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#manage-jobs-navigation" aria-controls="manage-jobs-navigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div id="manage-jobs-navigation" class="collapse navbar-collapse">
+          <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <a class="nav-link" href="/dashboards/alumni.html">Dashboard</a>
+            <a class="nav-link" href="/manage-mentorship.html"><i class="bi bi-chat-square-heart me-1" aria-hidden="true"></i>Mentorship</a>
+            <a class="nav-link active" href="/manage-jobs.html">My opportunities</a>
+            <a class="nav-link" href="/profile.html">My profile</a>
+            <button id="logout-button" class="btn btn-outline-secondary btn-sm ms-lg-2" type="button"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Logout</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="container dashboard-shell py-5">
+      <p class="eyebrow mb-2">GIVE BACK TO YOUR NETWORK</p>
+      <h1 class="display-6 fw-bold">Share an Opportunity</h1>
+      <p class="lead text-secondary mb-4">Help talented students take the next step in their careers.</p>
+      <div id="manage-jobs-message" class="alert d-none" role="alert" aria-live="polite"></div>
+      <div class="row g-4 align-items-start">
+        <section class="col-lg-5">
+          <div class="dashboard-panel p-4 p-md-5">
+            <p class="eyebrow mb-2">OPPORTUNITY DETAILS</p>
+            <h2 id="job-form-heading" class="h4 fw-bold">Publish a new opening</h2>
+            <form id="job-form" class="mt-4" novalidate>
+              <div class="mb-3"><label for="job-title" class="form-label">Job title</label><input id="job-title" class="form-control" name="title" maxlength="180" required><div class="invalid-feedback">Enter a job title.</div></div>
+              <div class="mb-3"><label for="job-company" class="form-label">Company</label><input id="job-company" class="form-control" name="company" maxlength="150" required><div class="invalid-feedback">Enter a company name.</div></div>
+              <div class="mb-3"><label for="job-description" class="form-label">Description</label><textarea id="job-description" class="form-control" name="description" rows="4" maxlength="5000" required></textarea><div class="invalid-feedback">Add a concise description for applicants.</div></div>
+              <div class="row g-3">
+                <div class="col-sm-6"><label for="job-location" class="form-label">Location</label><input id="job-location" class="form-control" name="location" maxlength="150" placeholder="City or remote" required><div class="invalid-feedback">Enter a location.</div></div>
+                <div class="col-sm-6"><label for="job-type" class="form-label">Opportunity type</label><select id="job-type" class="form-select" name="jobType" required><option value="internship">Internship</option><option value="full_time">Full-time</option><option value="part_time">Part-time</option><option value="contract">Contract</option></select></div>
+                <div class="col-12"><label for="job-skills" class="form-label">Required skills</label><textarea id="job-skills" class="form-control" name="requiredSkills" rows="2" maxlength="1000" placeholder="e.g. JavaScript, SQL, communication" required></textarea><div class="invalid-feedback">List the skills required for this opportunity.</div></div>
+                <div class="col-sm-6"><label for="job-salary-min" class="form-label">Salary range (optional)</label><input id="job-salary-min" class="form-control" name="salaryMin" type="number" min="0" step="0.01" placeholder="Minimum"></div>
+                <div class="col-sm-6"><label for="job-salary-max" class="form-label">Maximum salary</label><input id="job-salary-max" class="form-control" name="salaryMax" type="number" min="0" step="0.01" placeholder="Maximum"></div>
+                <div class="col-sm-6"><label for="job-currency" class="form-label">Currency</label><select id="job-currency" class="form-select" name="salaryCurrency"><option value="INR">INR - Indian Rupee</option><option value="USD">USD - US Dollar</option><option value="EUR">EUR - Euro</option><option value="GBP">GBP - British Pound</option></select></div>
+                <div class="col-sm-6"><label for="job-deadline" class="form-label">Application deadline</label><input id="job-deadline" class="form-control" name="applicationDeadline" type="date"></div>
+                <div class="col-12"><label for="job-application-url" class="form-label">External application link <span class="text-secondary">(optional)</span></label><input id="job-application-url" class="form-control" name="applicationUrl" type="url" maxlength="2048" placeholder="https://company.example/careers"><div class="invalid-feedback">Enter a valid HTTP or HTTPS link.</div></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button id="publish-job-button" class="btn btn-primary" type="submit"><i class="bi bi-send me-2" aria-hidden="true"></i>Publish Opportunity</button>
+                <button id="cancel-edit-button" class="btn btn-outline-secondary d-none" type="button">Cancel edit</button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <section class="col-lg-7">
+          <div class="d-flex justify-content-between align-items-end gap-3 mb-3">
+            <div><p class="eyebrow mb-2">YOUR NETWORK</p><h2 class="h4 fw-bold mb-0">My opportunities</h2></div>
+            <span id="my-jobs-count" class="small text-secondary"></span>
+          </div>
+          <div id="my-jobs-list" class="d-grid gap-3">
+            <div class="dashboard-panel p-4 text-secondary">Loading your opportunities…</div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="modal fade" id="applicants-modal" tabindex="-1" aria-labelledby="applicants-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+        <div class="modal-header"><div><p class="eyebrow mb-1">APPLICATIONS</p><h2 id="applicants-modal-title" class="modal-title h5 fw-bold">Applicants</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div id="applicants-modal-body" class="modal-body"></div>
+      </div></div>
+    </div>
+    <footer class="site-footer py-4"><div class="container dashboard-shell d-flex flex-wrap justify-content-between gap-2"><span class="fw-semibold">DMCE Nexus</span><span class="text-secondary">Where Connections Create Careers.</span></div></footer>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "dmce-alumni-connect",
+  "version": "1.0.0",
+  "description": "DMCE Alumni Connect college project",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.14.0"
+  },
+  "overrides": {
+    "mysql2": "$mysql2"
+  }
+}
