@@ -20,4 +20,26 @@ DMCE Nexus is a networking platform for Datta Meghe College of Engineering that 
 
 ## Application Screenshots
 
-Screenshots from the running application will be added here.
+### Public Home Page
+
+![DMCE Nexus public home page](screenshots/public-home.png)
+
+### Student Dashboard
+
+![DMCE Nexus student dashboard](screenshots/student-dashboard.png)
+
+### Find My Mentor
+
+![DMCE Nexus Find My Mentor page](screenshots/find-my-mentor.png)
+
+### Jobs and Opportunities
+
+![DMCE Nexus jobs and opportunities page](screenshots/jobs-opportunities.png)
+
+### DMCE Assistant
+
+![DMCE Nexus Assistant page](screenshots/dmce-assistant.png)
+
+### Mentorship Requests
+
+![DMCE Nexus mentorship requests page](screenshots/mentorship-requests.png)

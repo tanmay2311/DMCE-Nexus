@@ -18,5 +18,8 @@
   },
   "overrides": {
     "mysql2": "$mysql2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
   }
 }
